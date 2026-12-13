@@ -3,6 +3,7 @@
 import type { ReviewDTO } from "@/types/api";
 import { BadgeCheck, Star } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,9 @@ import { Field } from "@/components/ui/primitives";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/use-auth";
 import { apiPost, errorMessage } from "@/lib/api";
+import { refreshStorefront } from "@/lib/storefront-refresh";
 import { cn, formatDate } from "@/lib/utils";
+
 
 export function Stars({ value, className }: { value: number; className?: string }) {
   return (
@@ -39,6 +42,7 @@ export function ProductReviews({
   distribution: { rating: number; count: number }[];
 }) {
   const { user } = useAuth();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [rating, setRating] = useState(5);
   const [title, setTitle] = useState("");
@@ -54,6 +58,9 @@ export function ProductReviews({
       setOpen(false);
       setTitle("");
       setComment("");
+      // The review is live: clear the cached product page and re-render it so it shows now.
+      await refreshStorefront();
+      router.refresh();
     } catch (err) {
       toast.error(errorMessage(err));
     } finally {
