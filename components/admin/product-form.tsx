@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { Controller, useFieldArray, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
-import { refreshStorefront } from "@/app/actions";
+import { refreshStorefront } from "@/lib/storefront-refresh";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/misc";
@@ -77,7 +77,7 @@ export function ProductForm({ product }: { product?: ProductDTO }) {
       : {
           name: "", slug: "", sku: "", category: "", shortDescription: "", description: "", material: "", price: "", salePrice: "",
           images: [], variants: DEFAULT_SIZES.map((size) => ({ size, stock: 0, sku: "" })), attributes: [],
-          isPublished: false, isFeatured: false, isNewArrival: true,
+          isPublished: true, isFeatured: false, isNewArrival: true,
         },
   });
   const { register, control, handleSubmit, setError, formState: { errors, isSubmitting } } = form;

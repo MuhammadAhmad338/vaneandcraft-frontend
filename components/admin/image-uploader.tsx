@@ -8,8 +8,9 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { api, errorMessage } from "@/lib/api";
+import { isAllowedImageUrl } from "@/lib/image-hosts";
 
-/** Upload to Cloudinary via the API, or paste an image URL. First image is the primary one. */
+/** Upload to S3 via the API, or paste an image URL. First image is the primary one. */
 export function ImageUploader({
   value,
   onChange,
@@ -43,14 +44,13 @@ export function ImageUploader({
   };
 
   const addUrl = () => {
-    try {
-      const u = new URL(url.trim());
-      if (u.protocol !== "https:") throw new Error();
-      onChange([...value, { url: u.toString() }]);
-      setUrl("");
-    } catch {
-      toast.error("Enter a valid https:// image URL (Cloudinary or Unsplash)");
+    const raw = url.trim();
+    if (!isAllowedImageUrl(raw)) {
+      toast.error("Use an https:// link to an image in your S3 bucket (or upload the file instead)");
+      return;
     }
+    onChange([...value, { url: new URL(raw).toString() }]);
+    setUrl("");
   };
 
   const move = (i: number, d: number) => {

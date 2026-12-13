@@ -25,12 +25,14 @@ export function Stars({ value, className }: { value: number; className?: string 
 
 export function ProductReviews({
   productId,
+  productSlug,
   average,
   count,
   reviews,
   distribution,
 }: {
   productId: string;
+  productSlug: string;
   average: number;
   count: number;
   reviews: ReviewDTO[];
@@ -89,7 +91,7 @@ export function ProductReviews({
             </Button>
           ) : (
             <Button variant="outline" className="w-full" asChild>
-              <Link href={`/account/login?next=${encodeURIComponent(typeof window !== "undefined" ? window.location.pathname : "/")}`}>Sign in to review</Link>
+              <Link href={`/account/login?next=${encodeURIComponent(`/products/${productSlug}`)}`}>Sign in to review</Link>
             </Button>
           )}
         </div>

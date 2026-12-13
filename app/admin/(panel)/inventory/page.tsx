@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { toast } from "sonner";
-import { refreshStorefront } from "@/app/actions";
+import { refreshStorefront } from "@/lib/storefront-refresh";
 import { RequirePermission } from "@/components/admin/admin-shell";
 import { PageHeader, Pager, Panel, SearchInput } from "@/components/admin/ui";
 import { Button } from "@/components/ui/button";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Banknote, RotateCcw, ShieldCheck, Truck } from "lucide-react";
+import { Banknote, MapPin, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -60,9 +60,11 @@ async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) 
         )}
         <span className="text-foreground">{product.name}</span>
       </nav>
-      <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
-        <ProductGallery images={product.images} name={product.name} />
-        <div className="lg:sticky lg:top-32 lg:self-start">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,540px)_minmax(0,520px)] lg:justify-center lg:gap-16">
+        <div className="mx-auto w-full max-w-[560px] lg:sticky lg:top-28 lg:self-start">
+          <ProductGallery images={product.images} name={product.name} />
+        </div>
+        <div>
           {category && <p className="eyebrow">{category.name}</p>}
           <h1 className="mt-2 font-display text-3xl leading-tight tracking-tight md:text-4xl">{product.name}</h1>
           <div className="mt-3 flex items-center gap-3 text-xs text-muted-foreground">
@@ -85,7 +87,11 @@ async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) 
             <li className="flex gap-2.5"><Truck className="size-4 shrink-0 text-accent" /> Free delivery over Rs {settings.freeShippingThreshold.toLocaleString("en-PK")}</li>
             <li className="flex gap-2.5"><Banknote className="size-4 shrink-0 text-accent" /> Cash on Delivery available</li>
             <li className="flex gap-2.5"><RotateCcw className="size-4 shrink-0 text-accent" /> Free size exchange in 14 days</li>
-            <li className="flex gap-2.5"><ShieldCheck className="size-4 shrink-0 text-accent" /> Secure checkout with Safepay</li>
+            {settings.onlinePaymentEnabled ? (
+              <li className="flex gap-2.5"><ShieldCheck className="size-4 shrink-0 text-accent" /> Secure checkout with Safepay</li>
+            ) : (
+              <li className="flex gap-2.5"><MapPin className="size-4 shrink-0 text-accent" /> Delivered across Pakistan</li>
+            )}
           </ul>
 
           <Tabs defaultValue="details" className="mt-10">
@@ -140,6 +146,7 @@ async function Reviews({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <ProductReviews
       productId={product._id}
+      productSlug={product.slug}
       average={product.ratingAverage}
       count={product.ratingCount}
       reviews={r.items}
@@ -162,8 +169,8 @@ async function Related({ params }: { params: Promise<{ slug: string }> }) {
 
 function DetailSkeleton() {
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
-      <Skeleton className="aspect-square w-full rounded-xl" />
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,540px)_minmax(0,520px)] lg:justify-center lg:gap-16">
+      <Skeleton className="mx-auto aspect-square w-full max-w-[560px] rounded-xl" />
       <div className="space-y-4">
         <Skeleton className="h-4 w-24" />
         <Skeleton className="h-10 w-3/4" />

@@ -24,6 +24,7 @@ The admin dashboard is at http://localhost:3000/admin. Sign in with the admin ac
 | --- | --- |
 | `BACKEND_URL` | The API's URL. Default `http://localhost:4000`. |
 | `NEXT_PUBLIC_SITE_URL` | This site's public URL, used for metadata |
+| `NEXT_PUBLIC_IMAGE_HOST` | Optional. Images are allowed from any S3 bucket URL by default. Set this only if the backend serves images from CloudFront or your own domain (`S3_PUBLIC_URL`), e.g. `images.yourstore.pk`. |
 | `NEXT_PUBLIC_GA_ID` | Google Analytics 4. Off while empty. |
 | `NEXT_PUBLIC_META_PIXEL_ID` | Meta Pixel. Off while empty. |
 

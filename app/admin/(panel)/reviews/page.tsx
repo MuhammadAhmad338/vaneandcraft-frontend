@@ -5,7 +5,7 @@ import { BadgeCheck, Check, MessageSquare, Star, Trash, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
-import { refreshStorefront } from "@/app/actions";
+import { refreshStorefront } from "@/lib/storefront-refresh";
 import { RequirePermission } from "@/components/admin/admin-shell";
 import { PageHeader, Pager, Panel } from "@/components/admin/ui";
 import { Badge } from "@/components/ui/badge";

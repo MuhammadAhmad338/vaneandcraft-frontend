@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { imageRemotePatterns } from "./lib/image-hosts";
 
 const BACKEND_URL = process.env.BACKEND_URL ?? "http://localhost:4000";
 
@@ -17,10 +18,7 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "res.cloudinary.com" },
-      { protocol: "https", hostname: "images.unsplash.com" },
-    ],
+    remotePatterns: imageRemotePatterns,
   },
   // The browser only ever talks to this origin; /api/* is proxied to the Express backend.
   // Keeps the httpOnly auth cookie first-party and avoids CORS entirely.

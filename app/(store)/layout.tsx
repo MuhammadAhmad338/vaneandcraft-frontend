@@ -1,3 +1,4 @@
+import { CatalogSync } from "@/components/store/catalog-sync";
 import { Footer } from "@/components/store/footer";
 import { Header } from "@/components/store/header";
 
@@ -12,6 +13,7 @@ export default function StoreLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <Footer />
+      <CatalogSync />
     </>
   );
 }
