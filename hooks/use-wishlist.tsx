@@ -17,17 +17,22 @@ const WishlistContext = createContext<WishlistContextValue | null>(null);
 export function WishlistProvider({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
   const router = useRouter();
-  const [ids, setIds] = useState<Set<string>>(new Set());
+  // The saved ids belong to the user they were loaded for; signed out (or another user) means none.
+  const [saved, setSaved] = useState<{ owner: string | null; ids: Set<string> }>({ owner: null, ids: new Set() });
+  const userId = user?._id ?? null;
+  const ids = useMemo(() => (userId && saved.owner === userId ? saved.ids : new Set<string>()), [userId, saved]);
+  const setIds = useCallback((fn: (prev: Set<string>) => Set<string>) => setSaved((s) => ({ owner: s.owner, ids: fn(s.ids) })), []);
 
   useEffect(() => {
-    if (!user) {
-      setIds(new Set());
-      return;
-    }
+    if (!userId) return;
+    let cancelled = false;
     api<string[]>("/wishlist/ids")
-      .then((list) => setIds(new Set(list)))
+      .then((list) => !cancelled && setSaved({ owner: userId, ids: new Set(list) }))
       .catch(() => {});
-  }, [user]);
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
 
   const toggle = useCallback(
     async (id: string) => {
@@ -60,7 +65,7 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
         return had;
       }
     },
-    [user, ids, router],
+    [user, ids, router, setIds],
   );
 
   const value = useMemo(() => ({ ids, has: (id: string) => ids.has(id), toggle }), [ids, toggle]);

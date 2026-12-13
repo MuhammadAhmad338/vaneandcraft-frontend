@@ -30,9 +30,8 @@ export function ProductPurchase({ product }: { product: ProductDTO }) {
     track.viewItem({ id: product._id, name: product.name, price, category });
   }, [product._id, product.name, price, category]);
 
-  useEffect(() => {
-    if (variant && qty > variant.stock) setQty(Math.max(1, variant.stock));
-  }, [variant, qty]);
+  const maxQty = Math.max(1, Math.min(variant?.stock ?? 20, 20));
+  const quantity = Math.min(qty, maxQty); // a smaller size stock lowers the chosen quantity
 
   const submit = async (mode: "cart" | "buy") => {
     if (!size || !variant) {
@@ -42,8 +41,8 @@ export function ProductPurchase({ product }: { product: ProductDTO }) {
     }
     setBusy(mode);
     try {
-      await addItem({ productId: product._id, size, quantity: qty });
-      track.addToCart({ id: product._id, name: product.name, price, quantity: qty, size, category });
+      await addItem({ productId: product._id, size, quantity });
+      track.addToCart({ id: product._id, name: product.name, price, quantity, size, category });
       if (mode === "buy") router.push("/checkout");
       else {
         toast.success(`Added to bag: ${product.name}, size ${size}`);
@@ -102,7 +101,7 @@ export function ProductPurchase({ product }: { product: ProductDTO }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <QuantityInput value={qty} onChange={setQty} max={Math.max(1, Math.min(variant?.stock ?? 20, 20))} disabled={soldOut} />
+        <QuantityInput value={quantity} onChange={setQty} max={maxQty} disabled={soldOut} />
         <Button size="lg" className="flex-1" onClick={() => submit("cart")} disabled={soldOut || busy !== null}>
           {busy === "cart" && <LoaderCircle className="animate-spin" />}
           {soldOut ? "Sold out" : "Add to bag"}

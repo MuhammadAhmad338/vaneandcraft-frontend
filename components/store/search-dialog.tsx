@@ -14,22 +14,18 @@ import { Price } from "./price";
 
 export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChange(o: boolean): void }) {
   const [q, setQ] = useState("");
-  const [results, setResults] = useState<ProductDTO[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [found, setFound] = useState<{ query: string; items: ProductDTO[] }>({ query: "", items: [] });
   const debounced = useDebounce(q.trim(), 250);
+  const results = debounced && found.query === debounced ? found.items : [];
+  const loading = !!debounced && found.query !== debounced;
   const router = useRouter();
 
   useEffect(() => {
-    if (!debounced) {
-      setResults([]);
-      return;
-    }
+    if (!debounced) return;
     let cancelled = false;
-    setLoading(true);
     api<Paginated<ProductDTO>>(`/products?q=${encodeURIComponent(debounced)}&limit=6`)
-      .then((r) => !cancelled && setResults(r.items))
-      .catch(() => !cancelled && setResults([]))
-      .finally(() => !cancelled && setLoading(false));
+      .then((r) => !cancelled && setFound({ query: debounced, items: r.items }))
+      .catch(() => !cancelled && setFound({ query: debounced, items: [] }));
     return () => {
       cancelled = true;
     };

@@ -21,9 +21,11 @@ export function Confirmation({ params }: { params: Promise<{ orderNumber: string
 
   useEffect(() => {
     const t = search.get("token") ?? sessionStorage.getItem(`vc_order_${orderNumber}`);
-    setToken(t);
     api<OrderDTO>(`/orders/${orderNumber}${t ? `?token=${t}` : ""}`)
-      .then(setOrder)
+      .then((o) => {
+        setToken(t);
+        setOrder(o);
+      })
       .catch(() => setError(true));
   }, [orderNumber, search]);
 

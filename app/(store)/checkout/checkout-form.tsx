@@ -6,7 +6,7 @@ import { Banknote, CreditCard, LoaderCircle, Lock, ShoppingBag } from "lucide-re
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { CouponForm, SummaryItems, Totals } from "@/components/store/order-summary";
 import { Button } from "@/components/ui/button";
@@ -38,8 +38,8 @@ export function CheckoutForm() {
     resolver: zodResolver(checkoutSchema),
     defaultValues: { fullName: "", phone: "", email: "", city: "", address: "", postalCode: "", notes: "", paymentMethod: "cod", saveAddress: true },
   });
-  const { register, handleSubmit, setValue, watch, formState: { errors } } = form;
-  const payment = watch("paymentMethod");
+  const { register, handleSubmit, setValue, control, formState: { errors } } = form;
+  const [payment, saveAddress] = useWatch({ control, name: ["paymentMethod", "saveAddress"] });
   const { data: settings } = useFetch<StoreSettingsDTO>("/settings");
   const onlinePayment = settings?.onlinePaymentEnabled === true;
 
@@ -213,7 +213,7 @@ export function CheckoutForm() {
             </Field>
             {user && (
               <label className="flex items-center gap-2.5 text-sm sm:col-span-2">
-                <Checkbox checked={!!watch("saveAddress")} onCheckedChange={(c) => setValue("saveAddress", !!c)} />
+                <Checkbox checked={!!saveAddress} onCheckedChange={(c) => setValue("saveAddress", !!c)} />
                 Save this address to my account
               </label>
             )}

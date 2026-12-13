@@ -3,7 +3,7 @@
 import { Heart, LogOut, Menu, Package, Search, Settings, ShoppingBag, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -47,7 +47,6 @@ export function HeaderClient({ storeName, logoUrl, categories }: Props) {
   const { user, logout, isStaff } = useAuth();
   const { count, setDrawerOpen } = useCart();
   const { ids } = useWishlist();
-  const pathname = usePathname();
   const router = useRouter();
 
   useEffect(() => {
@@ -153,7 +152,7 @@ export function HeaderClient({ storeName, logoUrl, categories }: Props) {
                 </>
               ) : (
                 <>
-                  <DropdownMenuItem onSelect={() => router.push(`/account/login?next=${encodeURIComponent(pathname)}`)}>
+                  <DropdownMenuItem onSelect={() => router.push(`/account/login?next=${encodeURIComponent(window.location.pathname)}`)}>
                     Sign in
                   </DropdownMenuItem>
                   <DropdownMenuItem onSelect={() => router.push("/account/register")}>Create account</DropdownMenuItem>

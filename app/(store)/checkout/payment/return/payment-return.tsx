@@ -2,22 +2,19 @@
 
 import { LoaderCircle } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { apiPost, errorMessage } from "@/lib/api";
 
 /** Safepay redirects here; we hand its signed params to the API, which verifies before marking paid. */
 export function PaymentReturn() {
   const params = useSearchParams();
   const router = useRouter();
-  const [error, setError] = useState<string | null>(null);
+  const order = params.get("order");
+  const token = params.get("token");
+  const error = !order || !token ? "Missing order details." : null;
 
   useEffect(() => {
-    const order = params.get("order");
-    const token = params.get("token");
-    if (!order || !token) {
-      setError("Missing order details.");
-      return;
-    }
+    if (!order || !token) return;
     apiPost<{ paymentStatus: string }>("/payments/safepay/verify", {
       order,
       token,
@@ -27,7 +24,7 @@ export function PaymentReturn() {
     })
       .catch((e) => console.warn(errorMessage(e)))
       .finally(() => router.replace(`/order-confirmation/${order}?token=${token}`));
-  }, [params, router]);
+  }, [params, router, order, token]);
 
   return error ? (
     <p className="text-sm text-destructive">{error}</p>

@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import type { CategoryDTO, ProductDTO } from "@/types/api";
 import { LoaderCircle, Plus, Trash } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { Controller, useFieldArray, useForm } from "react-hook-form";
+import { Controller, useFieldArray, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { refreshStorefront } from "@/app/actions";
@@ -80,13 +80,13 @@ export function ProductForm({ product }: { product?: ProductDTO }) {
           isPublished: false, isFeatured: false, isNewArrival: true,
         },
   });
-  const { register, control, handleSubmit, watch, setError, formState: { errors, isSubmitting } } = form;
+  const { register, control, handleSubmit, setError, formState: { errors, isSubmitting } } = form;
+  const [watchedPrice, sale, watchedVariants, baseSku] = useWatch({ control, name: ["price", "salePrice", "variants", "sku"] });
   const variants = useFieldArray({ control, name: "variants" });
   const attributes = useFieldArray({ control, name: "attributes" });
-  const price = Number(watch("price") || 0);
-  const sale = watch("salePrice");
+  const price = Number(watchedPrice || 0);
   const pct = discountPercent({ price, salePrice: sale === "" || sale == null ? null : Number(sale) });
-  const totalStock = (watch("variants") ?? []).reduce((s, v) => s + (Number(v.stock) || 0), 0);
+  const totalStock = (watchedVariants ?? []).reduce((s, v) => s + (Number(v.stock) || 0), 0);
 
   const onSubmit = handleSubmit(async (raw) => {
     const v = schema.parse(raw);
@@ -152,7 +152,7 @@ export function ProductForm({ product }: { product?: ProductDTO }) {
               <div key={f.id} className="grid grid-cols-[90px_110px_1fr_36px] gap-2">
                 <Input {...register(`variants.${i}.size`)} aria-label="Size" aria-invalid={!!errors.variants?.[i]?.size} />
                 <Input type="number" min={0} {...register(`variants.${i}.stock`)} aria-label="Stock" aria-invalid={!!errors.variants?.[i]?.stock} />
-                <Input {...register(`variants.${i}.sku`)} aria-label="Variant SKU" placeholder={`${watch("sku") || "SKU"}-${watch(`variants.${i}.size`) || ""}`} />
+                <Input {...register(`variants.${i}.sku`)} aria-label="Variant SKU" placeholder={`${baseSku || "SKU"}-${watchedVariants?.[i]?.size || ""}`} />
                 <Button type="button" variant="ghost" size="icon" onClick={() => variants.remove(i)} aria-label="Remove size"><Trash /></Button>
               </div>
             ))}

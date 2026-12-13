@@ -1,7 +1,7 @@
 "use client";
 
 import type { StoreSettingsDTO } from "@/types/api";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { refreshStorefront } from "@/app/actions";
 import { RequirePermission } from "@/components/admin/admin-shell";
@@ -27,9 +27,9 @@ function Section({ title, description, children }: { title: string; description?
 
 export default function SettingsPage() {
   const { data } = useFetch<StoreSettingsDTO>("/settings");
-  const [s, setS] = useState<StoreSettingsDTO | null>(null);
+  const [draft, setS] = useState<StoreSettingsDTO | null>(null); // unsaved edits, over the loaded settings
   const [saving, setSaving] = useState(false);
-  useEffect(() => { if (data) setS(data); }, [data]);
+  const s = draft ?? data;
   if (!s) return <Skeleton className="h-[600px] w-full" />;
 
   const set = <K extends keyof StoreSettingsDTO>(k: K, v: StoreSettingsDTO[K]) => setS({ ...s, [k]: v });

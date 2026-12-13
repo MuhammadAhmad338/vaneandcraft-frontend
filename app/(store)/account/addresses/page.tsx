@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import type { AddressDTO } from "@/types/api";
 import { MapPin, Pencil, Plus, Trash } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -27,7 +27,8 @@ export default function AddressesPage() {
   }, []);
 
   const form = useForm<AddressValues>({ resolver: zodResolver(addressSchema) });
-  const { register, handleSubmit, reset, formState: { errors, isSubmitting }, watch, setValue } = form;
+  const { register, handleSubmit, reset, formState: { errors, isSubmitting }, control, setValue } = form;
+  const isDefault = useWatch({ control, name: "isDefault" });
 
   const open = (a: AddressDTO | "new") => {
     reset(a === "new" ? { label: "Home", fullName: "", phone: "", city: "", address: "", postalCode: "", isDefault: !list?.length } : { ...a, province: a.province as AddressValues["province"], postalCode: a.postalCode ?? "" });
@@ -104,7 +105,7 @@ export default function AddressesPage() {
             <Field label="Postal code" htmlFor="apostal" error={errors.postalCode?.message}><Input id="apostal" maxLength={5} {...register("postalCode")} /></Field>
             <Field label="Complete address" htmlFor="aaddress" error={errors.address?.message} className="sm:col-span-2"><Textarea id="aaddress" rows={3} {...register("address")} /></Field>
             <label className="flex items-center gap-2 text-sm sm:col-span-2">
-              <Checkbox checked={!!watch("isDefault")} onCheckedChange={(c) => setValue("isDefault", !!c)} /> Set as default
+              <Checkbox checked={!!isDefault} onCheckedChange={(c) => setValue("isDefault", !!c)} /> Set as default
             </label>
             <div className="flex justify-end gap-2 sm:col-span-2">
               <Button type="button" variant="ghost" onClick={() => setEditing(null)}>Cancel</Button>

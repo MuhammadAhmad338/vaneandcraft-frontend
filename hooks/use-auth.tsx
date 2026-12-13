@@ -35,8 +35,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    refresh();
-  }, [refresh]);
+    let cancelled = false;
+    api<{ user: UserDTO }>("/auth/me")
+      .then(({ user }) => !cancelled && setUser(user))
+      .catch((e) => {
+        if (!(e instanceof ApiError) || e.status !== 401) console.warn(e);
+        if (!cancelled) setUser(null);
+      })
+      .finally(() => !cancelled && setLoading(false));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const login = useCallback(async (email: string, password: string, opts?: { admin?: boolean }) => {
     const { user } = await apiPost<{ user: UserDTO }>(opts?.admin ? "/auth/admin/login" : "/auth/login", { email, password });
