@@ -19,26 +19,37 @@ export function CouponForm() {
         <span className="flex items-center gap-2">
           <Tag className="size-4 text-success" /> <strong>{quote.coupon.code}</strong> applied
         </span>
-        <button onClick={() => removeCoupon()} aria-label="Remove coupon" className="text-muted-foreground hover:text-foreground">
+        <button type="button" onClick={() => removeCoupon()} aria-label="Remove coupon" className="text-muted-foreground hover:text-foreground">
           <X className="size-4" />
         </button>
       </div>
     );
   }
+  // Not a <form>: this box sits inside the checkout form, and forms can't be nested.
+  // Enter applies the code instead of submitting the surrounding order form.
+  const apply = () => {
+    if (code.trim() && !loading) applyCoupon(code);
+  };
   return (
     <div>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (code.trim()) applyCoupon(code);
-        }}
-        className="flex gap-2"
-      >
-        <Input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="Discount code" aria-label="Discount code" />
-        <Button type="submit" variant="outline" disabled={loading || !code.trim()}>
+      <div role="group" aria-label="Discount code" className="flex gap-2">
+        <Input
+          value={code}
+          onChange={(e) => setCode(e.target.value.toUpperCase())}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              apply();
+            }
+          }}
+          placeholder="Discount code"
+          aria-label="Discount code"
+          enterKeyHint="done"
+        />
+        <Button type="button" variant="outline" onClick={apply} disabled={loading || !code.trim()}>
           {loading ? <LoaderCircle className="animate-spin" /> : "Apply"}
         </Button>
-      </form>
+      </div>
       {couponCode && quote?.couponError && <p className="mt-1.5 text-xs text-destructive">{quote.couponError}</p>}
     </div>
   );
