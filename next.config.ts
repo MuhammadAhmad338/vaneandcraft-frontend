@@ -4,6 +4,8 @@ import { imageRemotePatterns } from "./lib/image-hosts";
 const BACKEND_URL = process.env.BACKEND_URL ?? "http://localhost:4000";
 
 const nextConfig: NextConfig = {
+  // Self-contained build (.next/standalone) so a small server only receives the finished app (~60 MB).
+  output: "standalone",
   experimental: {
     agentFeedback: true,
   },
