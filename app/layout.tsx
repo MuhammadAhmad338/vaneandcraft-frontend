@@ -3,6 +3,7 @@ import { Geist_Mono, Google_Sans_Flex } from "next/font/google";
 import { Analytics } from "@/components/analytics";
 import { Providers } from "@/components/providers";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 
 const googleSans = Google_Sans_Flex({
   variable: "--font-google-sans",
@@ -15,7 +16,7 @@ const googleSans = Google_Sans_Flex({
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
   title: { default: "Vane & Craft | Handcrafted Leather Footwear, Pakistan", template: "%s | Vane & Craft" },
   description:
     "Premium handcrafted men's shoes, made in Lahore. Formal shoes, loafers, sneakers, boots and sandals with cash on delivery across Pakistan.",

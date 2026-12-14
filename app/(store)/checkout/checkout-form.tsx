@@ -264,7 +264,10 @@ export function CheckoutForm() {
           {unavailable ? "Update your bag to continue" : payment === "safepay" ? "Continue to payment" : "Place order"}
         </Button>
         <p className="text-center text-xs text-muted-foreground">
-          By placing your order you agree to our <Link href="/policies/returns" className="underline">returns policy</Link>.
+          By placing your order you agree to our{" "}
+          <Link href="/policies/terms" className="underline">terms and conditions</Link>,{" "}
+          <Link href="/policies/returns" className="underline">returns policy</Link> and{" "}
+          <Link href="/policies/privacy" className="underline">privacy policy</Link>.
         </p>
       </aside>
     </form>

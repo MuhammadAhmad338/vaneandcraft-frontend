@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { LAST_UPDATED, PrivacyPolicy, TermsAndConditions } from "@/components/store/legal-content";
 import { SizeGuideTable } from "@/components/store/size-guide-table";
 import { Skeleton } from "@/components/ui/primitives";
 import { getSettings } from "@/services/catalog";
@@ -10,6 +11,8 @@ const TOPICS = {
   returns: "Returns policy",
   exchange: "Size exchange policy",
   "size-guide": "Size guide",
+  privacy: "Privacy policy",
+  terms: "Terms and conditions",
 } as const;
 type Topic = keyof typeof TOPICS;
 
@@ -26,7 +29,18 @@ async function Body({ params }: { params: Promise<{ topic: string }> }) {
   const { topic } = await params;
   if (!(topic in TOPICS)) notFound();
   const s = await getSettings();
-  const text: Record<Topic, React.ReactNode> = {
+  if (topic === "privacy" || topic === "terms") {
+    return (
+      <>
+        <h1 className="font-display text-4xl tracking-tight">{TOPICS[topic]}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">Last updated: {LAST_UPDATED}</p>
+        <div className="mt-8 leading-relaxed text-foreground/85">
+          {topic === "privacy" ? <PrivacyPolicy s={s} /> : <TermsAndConditions s={s} />}
+        </div>
+      </>
+    );
+  }
+  const text: Record<Exclude<Topic, "privacy" | "terms">, React.ReactNode> = {
     shipping: (
       <>
         <p>{s.deliveryInfo}</p>
@@ -43,7 +57,7 @@ async function Body({ params }: { params: Promise<{ topic: string }> }) {
   return (
     <>
       <h1 className="font-display text-4xl tracking-tight">{TOPICS[topic as Topic]}</h1>
-      <div className="mt-6 space-y-4 whitespace-pre-line leading-relaxed text-foreground/85">{text[topic as Topic]}</div>
+      <div className="mt-6 space-y-4 whitespace-pre-line leading-relaxed text-foreground/85">{text[topic as Exclude<Topic, "privacy" | "terms">]}</div>
       {s.whatsappNumber && (
         <p className="mt-8 text-sm text-muted-foreground">
           Questions? WhatsApp us at{" "}

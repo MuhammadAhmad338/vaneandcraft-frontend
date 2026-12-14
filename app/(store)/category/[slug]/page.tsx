@@ -8,7 +8,9 @@ import { getCategories } from "@/services/catalog";
 export async function generateMetadata({ params }: PageProps<"/category/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const cat = (await getCategories()).find((c) => c.slug === slug);
-  return cat ? { title: cat.name, description: cat.description } : { title: "Category not found" };
+  return cat
+    ? { title: cat.name, description: cat.description, alternates: { canonical: `/category/${cat.slug}` }, openGraph: { url: `/category/${cat.slug}` } }
+    : { title: "Category not found" };
 }
 
 async function CategoryHeader({ params }: { params: Promise<{ slug: string }> }) {

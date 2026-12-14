@@ -58,6 +58,8 @@ export async function Footer() {
             <li><Link href="/policies/returns" className="hover:text-white">Returns policy</Link></li>
             <li><Link href="/policies/exchange" className="hover:text-white">Size exchange</Link></li>
             <li><Link href="/policies/size-guide" className="hover:text-white">Size guide</Link></li>
+            <li><Link href="/policies/privacy" className="hover:text-white">Privacy policy</Link></li>
+            <li><Link href="/policies/terms" className="hover:text-white">Terms and conditions</Link></li>
             <li><Link href="/account" className="hover:text-white">My account</Link></li>
           </ul>
         </div>

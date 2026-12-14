@@ -111,6 +111,11 @@ export function RegisterForm() {
       <Button size="lg" disabled={formState.isSubmitting}>
         {formState.isSubmitting && <LoaderCircle className="animate-spin" />} Create account
       </Button>
+      <p className="text-center text-xs text-muted-foreground">
+        By creating an account you agree to our{" "}
+        <Link href="/policies/terms" className="underline">terms and conditions</Link> and{" "}
+        <Link href="/policies/privacy" className="underline">privacy policy</Link>.
+      </p>
       <p className="text-center text-sm text-muted-foreground">
         Already have an account?{" "}
         <Link href="/account/login" className="font-medium text-foreground underline underline-offset-4">Sign in</Link>

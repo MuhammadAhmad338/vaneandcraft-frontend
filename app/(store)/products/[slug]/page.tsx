@@ -11,6 +11,7 @@ import { ProductReviews, Stars } from "@/components/store/product-reviews";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/misc";
 import { Skeleton } from "@/components/ui/primitives";
 import { getProduct, getRelated, getReviews, getSettings } from "@/services/catalog";
+import { absoluteUrl } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -19,7 +20,8 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   return {
     title: p.name,
     description: p.shortDescription || p.description.slice(0, 160),
-    openGraph: { title: p.name, images: p.images.slice(0, 1).map((i) => ({ url: i.url })) },
+    alternates: { canonical: `/products/${p.slug}` },
+    openGraph: { title: p.name, url: `/products/${p.slug}`, type: "website", images: p.images.slice(0, 1).map((i) => ({ url: i.url })) },
   };
 }
 
@@ -34,6 +36,7 @@ async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) 
     "@type": "Product",
     name: product.name,
     sku: product.sku,
+    url: absoluteUrl(`/products/${product.slug}`),
     image: product.images.map((i) => i.url),
     description: product.shortDescription || product.description,
     brand: { "@type": "Brand", name: settings.storeName },
