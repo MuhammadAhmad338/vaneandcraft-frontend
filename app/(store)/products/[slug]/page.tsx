@@ -64,7 +64,7 @@ async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) 
         <span className="text-foreground">{product.name}</span>
       </nav>
       <div className="grid gap-8 lg:grid-cols-[minmax(0,540px)_minmax(0,520px)] lg:justify-center lg:gap-16">
-        <div className="mx-auto w-full max-w-[560px] lg:sticky lg:top-28 lg:self-start">
+        <div className="mx-auto w-full max-w-[560px] lg:self-start">
           <ProductGallery images={product.images} name={product.name} />
         </div>
         <div>

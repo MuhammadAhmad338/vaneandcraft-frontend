@@ -8,9 +8,10 @@ import heroImage from "@/public/images/hero.jpg";
 
 export function Hero({ tagline }: { tagline?: string }) {
   return (
-    <section className="relative bg-[#d1cdc2]">
-      {/* Phones: photo on top, text below. Desktop: text over the open space on the photo's left. */}
-      <div className="relative aspect-[4/3] overflow-hidden md:aspect-auto md:h-[min(78vh,720px)]">
+    <section className="relative bg-[#d6d2c7]">
+      {/* Phones: the whole photo on top, text below on the photo's own floor colour.
+          Desktop: the photo at its natural 16:9 shape, text over the open space on its left. */}
+      <div className="relative aspect-[16/9] overflow-hidden md:max-h-[calc(100svh-100px)] md:min-h-[460px] md:w-full">
         <Image
           src={heroImage}
           alt="Brown leather cap-toe oxford shoes on a display plinth"
@@ -18,12 +19,14 @@ export function Hero({ tagline }: { tagline?: string }) {
           priority
           placeholder="blur"
           sizes="100vw"
-          className="object-cover object-[92%_center] md:object-center"
+          className="object-cover object-[center_65%]"
         />
-        <div className="absolute inset-0 hidden bg-gradient-to-r from-[#d1cdc2]/60 via-[#d1cdc2]/20 to-transparent md:block" />
+        {/* Blends the photo's bottom edge into the text area on phones (no visible seam). */}
+        <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-b from-transparent to-[#d6d2c7] md:hidden" />
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-[#d6d2c7]/70 via-[#d6d2c7]/10 to-transparent md:block" />
       </div>
       <div className="md:absolute md:inset-0 md:flex md:items-center">
-        <div className="container-page py-10 md:py-0">
+        <div className="container-page pb-10 pt-6 md:py-0">
           <div className="max-w-md">
             <h1 className="font-display text-4xl leading-[1.05] tracking-tight text-[#1f1a16] md:text-6xl">Shoes made to last</h1>
             {tagline && <p className="mt-4 text-[#1f1a16]/75 md:text-lg">{tagline}</p>}
