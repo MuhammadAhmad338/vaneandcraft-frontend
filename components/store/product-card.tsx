@@ -19,7 +19,7 @@ export function ProductCard({ product, priority = false }: { product: ProductDTO
 
   return (
     <article className="group relative flex flex-col">
-      <Link href={`/products/${product.slug}`} className="relative block aspect-[4/5] overflow-hidden rounded-lg bg-muted">
+      <Link href={`/products/${product.slug}`} className="relative block aspect-square overflow-hidden rounded-lg bg-muted">
         {primary ? (
           <>
             <Image
@@ -27,7 +27,7 @@ export function ProductCard({ product, priority = false }: { product: ProductDTO
               alt={primary.alt || product.name}
               fill
               priority={priority}
-              sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 50vw"
+              sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
               className={cn(
                 "object-cover transition duration-700 ease-out group-hover:scale-[1.03]",
                 secondary && "group-hover:opacity-0",
@@ -39,7 +39,7 @@ export function ProductCard({ product, priority = false }: { product: ProductDTO
                 src={secondary.url}
                 alt=""
                 fill
-                sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 50vw"
+                sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                 className="object-cover opacity-0 transition duration-700 group-hover:opacity-100"
               />
             )}

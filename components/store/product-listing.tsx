@@ -37,7 +37,7 @@ async function Results({ searchParams, fixedCategory, basePath }: { searchParams
         <div className="mt-8">
           {data.items.length ? (
             <>
-              <ProductGrid products={data.items} className="xl:grid-cols-3" priorityCount={3} />
+              <ProductGrid products={data.items} className="lg:grid-cols-3 xl:grid-cols-4" priorityCount={4} />
               <Pagination page={data.page} totalPages={data.totalPages} basePath={basePath} query={fixedCategory ? queryForLinks : query} />
             </>
           ) : !Object.entries(query).some(([k, v]) => v && k !== "category" && k !== "sort" && k !== "page") ? (
@@ -74,7 +74,7 @@ function ListingSkeleton() {
       </div>
       <div className="flex-1">
         <Skeleton className="h-12 w-full" />
-        <ProductGridSkeleton count={6} className="mt-8 xl:grid-cols-3" />
+        <ProductGridSkeleton count={6} className="mt-8 lg:grid-cols-3 xl:grid-cols-4" />
       </div>
     </div>
   );
